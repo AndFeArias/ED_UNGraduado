@@ -28,9 +28,11 @@ CREATE TABLE IF NOT EXISTS MateriaPorPlan (
 
 DROP TABLE IF EXISTS Prerrequisito;
 CREATE TABLE IF NOT EXISTS Prerrequisito (
+    idPlan INT NOT NULL,
     idMateria INT NOT NULL,
     idPrerrequisito INT NOT NULL,
-    PRIMARY KEY (idMateria, idPrerrequisito),
+    PRIMARY KEY (idPlan, idMateria, idPrerrequisito),
+    FOREIGN KEY (idPlan) REFERENCES PlanEstudio(idPlan),
     FOREIGN KEY (idMateria) REFERENCES Materia(idMateria),
     FOREIGN KEY (idPrerrequisito) REFERENCES Materia(idMateria)
 );
