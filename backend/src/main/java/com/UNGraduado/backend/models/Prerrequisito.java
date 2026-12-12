@@ -9,6 +9,11 @@ public class Prerrequisito {
     @EmbeddedId
     private PrerrequisitoId id = new PrerrequisitoId();
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @MapsId("idPlan")
+    @JoinColumn(name = "idPlan", nullable = false)
+    private PlanEstudio planEstudio;
+
     // Materia que tiene el prerrequisito (la materia objetivo)
     @ManyToOne(fetch = FetchType.LAZY)
     @MapsId("idMateria")
@@ -25,10 +30,12 @@ public class Prerrequisito {
     public Prerrequisito() {
     }
 
-    public Prerrequisito(Materia materia, Materia prerrequisito) {
+    public Prerrequisito(PlanEstudio planEstudio, Materia materia, Materia prerrequisito) {
+        this.planEstudio = planEstudio;
         this.materia = materia;
         this.prerrequisito = prerrequisito;
-        this.id = new PrerrequisitoId(materia.getIdMateria(), prerrequisito.getIdMateria());
+        this.id = new PrerrequisitoId(
+                planEstudio.getIdPlan(), materia.getIdMateria(), prerrequisito.getIdMateria());
     }
 
     // getters y setters
@@ -38,6 +45,14 @@ public class Prerrequisito {
 
     public void setId(PrerrequisitoId id) { 
         this.id = id; 
+    }
+
+    public PlanEstudio getPlanEstudio() {
+        return planEstudio;
+    }
+
+    public void setPlanEstudio(PlanEstudio planEstudio) {
+        this.planEstudio = planEstudio;
     }
 
     public Materia getMateria() { 

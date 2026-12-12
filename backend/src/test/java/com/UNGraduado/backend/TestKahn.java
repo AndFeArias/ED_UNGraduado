@@ -2,6 +2,7 @@ package com.UNGraduado.backend;
 
 import com.UNGraduado.backend.datastructures.KahnSemesterCalculator;
 import com.UNGraduado.backend.models.Materia;
+import com.UNGraduado.backend.models.PlanEstudio;
 import com.UNGraduado.backend.models.Prerrequisito;
 
 import java.util.ArrayList;
@@ -12,6 +13,8 @@ public class TestKahn {
         System.out.println("=== PRUEBA INDEPENDIENTE: ALGORITMO KAHN ===");
         
         KahnSemesterCalculator calculador = new KahnSemesterCalculator();
+        PlanEstudio plan = new PlanEstudio();
+        plan.setIdPlan(1);
         int maxMateriasPorSemestre = 5;
 
         
@@ -26,7 +29,7 @@ public class TestKahn {
                 materias.add(new Materia(i, "Materia_" + i, 3));
             }
             for (int i = 1; i < n; i++) {
-                prerrequisitos.add(new Prerrequisito(materias.get(i), materias.get(i - 1)));
+                prerrequisitos.add(new Prerrequisito(plan, materias.get(i), materias.get(i - 1)));
             }
 
             

@@ -18,7 +18,7 @@ import com.UNGraduado.backend.models.Prerrequisito;
  *
  * El algoritmo usa las estructuras de datos implementadas en el proyecto
  * (Graph, LinkedList y MyQueue) para mantener la lista de adyacencia y la
- * cola de nodos sin prerequisitos pendientes.
+ * cola de nodos sin prerrequisitos pendientes.
  */
 public class KahnSemesterCalculator {
 
@@ -52,18 +52,18 @@ public class KahnSemesterCalculator {
     /**
      * Calcula el numero minimo de semestres que se necesitan para cursar todas
      * las materias respetando el limite de materias por semestre. Si existe un
-     * ciclo en los prerequisitos, {@code hasCycle} sera verdadero y
+     * ciclo en los prerrequisitos, {@code hasCycle} sera verdadero y
      * {@code minSemesters} tomara el valor -1.
      *
      * @param materias               lista de materias del plan.
-     * @param prerequisitos          relaciones de prerequisito (idPrerequisito -> idMateria).
+     * @param prerrequisitos          relaciones de prerrequisito (idPrerrequisito -> idMateria).
      * @param maxMateriasPorSemestre limite de materias que se pueden cursar en un semestre.
      * @return un {@link SemesterPlan} con la cantidad minima de semestres y el detalle por semestre.
      */
     public SemesterPlan calcularSemestresMinimos(List<Materia> materias, List<Prerrequisito> prerrequisitos,
                                                  int maxMateriasPorSemestre) {
         if (materias == null || prerrequisitos == null) {
-            throw new IllegalArgumentException("Las listas de materias y prerequisitos no pueden ser nulas.");
+            throw new IllegalArgumentException("Las listas de materias y prerrequisitos no pueden ser nulas.");
         }
         if (maxMateriasPorSemestre <= 0) {
             throw new IllegalArgumentException("El maximo de materias por semestre debe ser mayor que cero.");
@@ -88,9 +88,9 @@ public class KahnSemesterCalculator {
         int[] indegree = new int[n];
         List<String> referenciasInvalidas = new ArrayList<>();
 
-        for (Prerrequisito prerequisito : prerrequisitos) {
-            Materia prereqMateria = prerequisito.getPrerrequisito();
-            Materia materiaObjetivo = prerequisito.getMateria();
+        for (Prerrequisito prerrequisito : prerrequisitos) {
+            Materia prereqMateria = prerrequisito.getPrerrequisito();
+            Materia materiaObjetivo = prerrequisito.getMateria();
 
             Integer prereqId = prereqMateria != null ? prereqMateria.getIdMateria() : null;
             Integer materiaId = materiaObjetivo != null ? materiaObjetivo.getIdMateria() : null;
@@ -100,13 +100,13 @@ public class KahnSemesterCalculator {
 
             // Si la relacion hace referencia a una materia fuera de la lista, la registramos para reportar el error.
             if (prereqIndex == null || materiaIndex == null) {
-                StringBuilder detalle = new StringBuilder("prerequisito{materia=")
+                StringBuilder detalle = new StringBuilder("prerrequisito{materia=")
                         .append(materiaId)
-                        .append(", prerequisito=")
+                        .append(", prerrequisito=")
                         .append(prereqId)
                         .append("} faltante: ");
                 if (prereqIndex == null) {
-                    detalle.append("prerequisito");
+                    detalle.append("prerrequisito");
                     if (materiaIndex == null) {
                         detalle.append(" y materia");
                     }

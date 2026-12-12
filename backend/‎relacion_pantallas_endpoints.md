@@ -21,12 +21,12 @@ Este documento mapea las pantallas/mockups del frontend con los endpoints implem
 - `POST /api/materias` -> Crear materia.
 - `DELETE /api/materias/{id}` -> Eliminar materia.
 
-### Prerrequisitos (`/api/prerequisitos`)
-- `POST /api/prerequisitos` -> Crear relacion prerrequisito (body: `{ idMateria, idPrerequisito }`).
-- `GET /api/prerequisitos/plan/{planId}` -> Listar prerrequisitos del plan.
-- `GET /api/prerequisitos/materia/{idMateria}/entrantes` -> Prerrequisitos que requiere una materia (edges entrantes).
-- `GET /api/prerequisitos/materia/{idMateria}/salientes` -> Materias que dependen de la materia dada (edges salientes).
-- `DELETE /api/prerequisitos/{idMateria}/{idPrerequisito}` -> Eliminar relacion.
+### Prerrequisitos (`/api/prerrequisitos`)
+- `POST /api/prerrequisitos` -> Crear relación prerrequisito (body: `{ idPlan, idMateria, idPrerrequisito }`).
+- `GET /api/prerrequisitos/plan/{planId}` -> Listar prerrequisitos del plan.
+- `GET /api/prerrequisitos/materia/{idMateria}/entrantes` -> Prerrequisitos que requiere una materia (edges entrantes).
+- `GET /api/prerrequisitos/materia/{idMateria}/salientes` -> Materias que dependen de la materia dada (edges salientes).
+- `DELETE /api/prerrequisitos/{planId}/{idMateria}/{idPrerrequisito}` -> Eliminar relación.
 
 ---
 
@@ -60,12 +60,12 @@ Objetivo UI: listar materias del plan, buscar, agregar y eliminar.
 Objetivo UI: visualizar dependencias (entrantes/salientes) de una materia, y agregar/eliminar relaciones.
 
 - Poblacion del selector "Seleccionar materia": `GET /api/planes/{id}/materias`
-- Traer todas las relaciones del plan: `GET /api/prerequisitos/plan/{planId}`
+- Traer todas las relaciones del plan: `GET /api/prerrequisitos/plan/{planId}`
 - Consultar dependencias de una materia especifica (sin filtrar en frontend):
-  - Entrantes: `GET /api/prerequisitos/materia/{idMateria}/entrantes`
-  - Salientes: `GET /api/prerequisitos/materia/{idMateria}/salientes`
-- Agregar relacion ("+ Agregar"): `POST /api/prerequisitos`
-- Eliminar relacion ("- Eliminar"): `DELETE /api/prerequisitos/{idMateria}/{idPrerequisito}`
+  - Entrantes: `GET /api/prerrequisitos/materia/{idMateria}/entrantes`
+  - Salientes: `GET /api/prerrequisitos/materia/{idMateria}/salientes`
+- Agregar relación ("+ Agregar"): `POST /api/prerrequisitos`
+- Eliminar relación ("- Eliminar"): `DELETE /api/prerrequisitos/{planId}/{idMateria}/{idPrerrequisito}`
 
 ### 5) Detalle plan / Tab "Configuracion" (mockup pmv2_4)
 Objetivo UI: guardar reglas como "materias por semestre", "creditos por semestre" y "restricciones adicionales".

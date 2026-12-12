@@ -1,8 +1,17 @@
 package com.UNGraduado.backend.dto;
 
 public class PrerrequisitoRequest {
+    private Integer idPlan;
     private Integer idMateria;
-    private Integer idPrerequisito;
+    private Integer idPrerrequisito;
+
+    public Integer getIdPlan() {
+        return idPlan;
+    }
+
+    public void setIdPlan(Integer idPlan) {
+        this.idPlan = idPlan;
+    }
 
     public Integer getIdMateria() {
         return idMateria;
@@ -12,11 +21,11 @@ public class PrerrequisitoRequest {
         this.idMateria = idMateria;
     }
 
-    public Integer getIdPrerequisito() {
-        return idPrerequisito;
+    public Integer getIdPrerrequisito() {
+        return idPrerrequisito;
     }
 
-    public void setIdPrerequisito(Integer idPrerequisito) {
-        this.idPrerequisito = idPrerequisito;
+    public void setIdPrerrequisito(Integer idPrerrequisito) {
+        this.idPrerrequisito = idPrerrequisito;
     }
 }

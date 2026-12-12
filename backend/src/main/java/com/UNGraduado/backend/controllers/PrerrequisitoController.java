@@ -22,23 +22,24 @@ import com.UNGraduado.backend.services.PlanEstudioService;
 import com.UNGraduado.backend.services.PrerrequisitoService;
 
 @RestController
-@RequestMapping("/api/prerequisitos")
+@RequestMapping("/api/prerrequisitos")
 public class PrerrequisitoController {
 
     private final PrerrequisitoService prerrequisitoService;
     private final PlanEstudioService planEstudioService;
 
-    public PrerrequisitoController(PrerrequisitoService prerequisitoService,
+    public PrerrequisitoController(PrerrequisitoService prerrequisitoService,
                                   PlanEstudioService planEstudioService) {
-        this.prerrequisitoService = prerequisitoService;
+        this.prerrequisitoService = prerrequisitoService;
         this.planEstudioService = planEstudioService;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public PrerrequisitoDTO crearPrerequisito(@RequestBody PrerrequisitoRequest request) {
-        Prerrequisito prerequisito = prerrequisitoService.crear(request.getIdMateria(), request.getIdPrerequisito());
-        return toDto(prerequisito);
+    public PrerrequisitoDTO crearPrerrequisito(@RequestBody PrerrequisitoRequest request) {
+        Prerrequisito prerrequisito = prerrequisitoService.crear(
+                request.getIdPlan(), request.getIdMateria(), request.getIdPrerrequisito());
+        return toDto(prerrequisito);
     }
 
     @GetMapping("/plan/{planId}")
@@ -50,24 +51,27 @@ public class PrerrequisitoController {
     }
 
     @GetMapping("/materia/{idMateria}/entrantes")
-    public List<PrerrequisitoDTO> prerequisitosEntrantes(@PathVariable Integer idMateria) {
+    public List<PrerrequisitoDTO> prerrequisitosEntrantes(@PathVariable Integer idMateria) {
         return prerrequisitoService.listarEntrantesPorMateria(idMateria).stream()
                 .map(this::toDto)
                 .collect(Collectors.toList());
     }
 
     @GetMapping("/materia/{idMateria}/salientes")
-    public List<PrerrequisitoDTO> prerequisitosSalientes(@PathVariable Integer idMateria) {
+    public List<PrerrequisitoDTO> prerrequisitosSalientes(@PathVariable Integer idMateria) {
         return prerrequisitoService.listarSalientesPorMateria(idMateria).stream()
                 .map(this::toDto)
                 .collect(Collectors.toList());
     }
     
     
-    @DeleteMapping("/{idMateria}/{idPrerequisito}")
+    @DeleteMapping("/{planId}/{idMateria}/{idPrerrequisito}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void eliminarPrerequisito(@PathVariable Integer idMateria, @PathVariable Integer idPrerequisito) {
-        prerrequisitoService.eliminar(idMateria, idPrerequisito);
+    public void eliminarPrerrequisito(
+            @PathVariable Integer planId,
+            @PathVariable Integer idMateria,
+            @PathVariable Integer idPrerrequisito) {
+        prerrequisitoService.eliminar(planId, idMateria, idPrerrequisito);
     }
 
     private void validarPlan(Integer idPlan) {
@@ -76,13 +80,14 @@ public class PrerrequisitoController {
         }
     }
 
-    private PrerrequisitoDTO toDto(Prerrequisito prerequisito) {
-        Materia materia = prerequisito.getMateria();
-        Materia prereq = prerequisito.getPrerrequisito();
+    private PrerrequisitoDTO toDto(Prerrequisito prerrequisito) {
+        Materia materia = prerrequisito.getMateria();
+        Materia prereq = prerrequisito.getPrerrequisito();
         Integer idMateria = materia != null ? materia.getIdMateria() : null;
-        Integer idPrereq = prereq != null ? prereq.getIdMateria() : null;
+        Integer idPrerrequisito = prereq != null ? prereq.getIdMateria() : null;
         String nomMateria = materia != null ? materia.getNomMateria() : null;
-        String nomPrereq = prereq != null ? prereq.getNomMateria() : null;
-        return new PrerrequisitoDTO(idMateria, nomMateria, idPrereq, nomPrereq);
+        String nomPrerrequisito = prereq != null ? prereq.getNomMateria() : null;
+        return new PrerrequisitoDTO(
+                prerrequisito.getId().getIdPlan(), idMateria, nomMateria, idPrerrequisito, nomPrerrequisito);
     }
 }

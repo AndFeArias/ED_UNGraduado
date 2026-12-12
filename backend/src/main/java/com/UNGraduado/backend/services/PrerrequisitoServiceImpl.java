@@ -7,9 +7,13 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.UNGraduado.backend.exceptions.ResourceNotFoundException;
 import com.UNGraduado.backend.models.Materia;
+import com.UNGraduado.backend.models.MateriaPorPlanId;
+import com.UNGraduado.backend.models.PlanEstudio;
 import com.UNGraduado.backend.models.Prerrequisito;
 import com.UNGraduado.backend.models.PrerrequisitoId;
+import com.UNGraduado.backend.repositories.MateriaPorPlanRepository;
 import com.UNGraduado.backend.repositories.MateriaRepository;
+import com.UNGraduado.backend.repositories.PlanEstudioRepository;
 import com.UNGraduado.backend.repositories.PrerrequisitoRepository;
 
 @Service
@@ -17,43 +21,56 @@ public class PrerrequisitoServiceImpl implements PrerrequisitoService {
 
     private final PrerrequisitoRepository prerrequisitoRepository;
     private final MateriaRepository materiaRepository;
+    private final PlanEstudioRepository planEstudioRepository;
+    private final MateriaPorPlanRepository materiaPorPlanRepository;
 
-    public PrerrequisitoServiceImpl(PrerrequisitoRepository prerequisitoRepository,
-                                   MateriaRepository materiaRepository) {
-        this.prerrequisitoRepository = prerequisitoRepository;
+    public PrerrequisitoServiceImpl(PrerrequisitoRepository prerrequisitoRepository,
+                                   MateriaRepository materiaRepository,
+                                   PlanEstudioRepository planEstudioRepository,
+                                   MateriaPorPlanRepository materiaPorPlanRepository) {
+        this.prerrequisitoRepository = prerrequisitoRepository;
         this.materiaRepository = materiaRepository;
+        this.planEstudioRepository = planEstudioRepository;
+        this.materiaPorPlanRepository = materiaPorPlanRepository;
     }
 
     @Override
     @Transactional
-    public Prerrequisito crear(Integer idMateria, Integer idPrerequisito) {
-        if (idMateria == null || idPrerequisito == null) {
-            throw new IllegalArgumentException("Los ids de materia y prerequisito son obligatorios.");
+    public Prerrequisito crear(Integer idPlan, Integer idMateria, Integer idPrerrequisito) {
+        if (idPlan == null || idMateria == null || idPrerrequisito == null) {
+            throw new IllegalArgumentException("Los ids del plan, materia y prerrequisito son obligatorios.");
         }
-        if (idMateria.equals(idPrerequisito)) {
-            throw new IllegalArgumentException("Una materia no puede ser prerequisito de si misma.");
+        if (idMateria.equals(idPrerrequisito)) {
+            throw new IllegalArgumentException("Una materia no puede ser prerrequisito de si misma.");
         }
 
+        PlanEstudio plan = planEstudioRepository.findById(idPlan)
+                .orElseThrow(() -> new ResourceNotFoundException("Plan de estudio no encontrado con id " + idPlan));
         Materia materia = materiaRepository.findById(idMateria)
                 .orElseThrow(() -> new ResourceNotFoundException("Materia no encontrada con id " + idMateria));
-        Materia prerequisito = materiaRepository.findById(idPrerequisito)
-                .orElseThrow(() -> new ResourceNotFoundException("Materia prerequisito no encontrada con id " + idPrerequisito));
+        Materia prerrequisito = materiaRepository.findById(idPrerrequisito)
+                .orElseThrow(() -> new ResourceNotFoundException("Materia prerrequisito no encontrada con id " + idPrerrequisito));
 
-        PrerrequisitoId id = new PrerrequisitoId(idMateria, idPrerequisito);
-        if (prerrequisitoRepository.existsById(id)) {
-            throw new IllegalArgumentException("El prerequisito ya existe para la materia.");
+        if (!materiaPorPlanRepository.existsById(new MateriaPorPlanId(idPlan, idMateria))
+                || !materiaPorPlanRepository.existsById(new MateriaPorPlanId(idPlan, idPrerrequisito))) {
+            throw new IllegalArgumentException("La materia y su prerrequisito deben pertenecer al plan.");
         }
 
-        Prerrequisito nuevoPrerequisito = new Prerrequisito(materia, prerequisito);
-        return prerrequisitoRepository.save(nuevoPrerequisito);
+        PrerrequisitoId id = new PrerrequisitoId(idPlan, idMateria, idPrerrequisito);
+        if (prerrequisitoRepository.existsById(id)) {
+            throw new IllegalArgumentException("El prerrequisito ya existe para la materia.");
+        }
+
+        Prerrequisito nuevoPrerrequisito = new Prerrequisito(plan, materia, prerrequisito);
+        return prerrequisitoRepository.save(nuevoPrerrequisito);
     }
 
     @Override
     @Transactional
-    public void eliminar(Integer idMateria, Integer idPrerequisito) {
-        PrerrequisitoId id = new PrerrequisitoId(idMateria, idPrerequisito);
+    public void eliminar(Integer idPlan, Integer idMateria, Integer idPrerrequisito) {
+        PrerrequisitoId id = new PrerrequisitoId(idPlan, idMateria, idPrerrequisito);
         if (!prerrequisitoRepository.existsById(id)) {
-            throw new ResourceNotFoundException("No se encontro el prerequisito solicitado.");
+            throw new ResourceNotFoundException("No se encontro el prerrequisito solicitado.");
         }
         prerrequisitoRepository.deleteById(id);
     }

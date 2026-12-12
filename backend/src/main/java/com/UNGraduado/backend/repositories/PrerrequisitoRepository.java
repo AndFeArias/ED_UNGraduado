@@ -11,43 +11,14 @@ import com.UNGraduado.backend.models.PrerrequisitoId;
 
 public interface PrerrequisitoRepository extends JpaRepository<Prerrequisito, PrerrequisitoId> {
 
-    /*
-     * Prerequisitos de materias que pertenecen a un plan de estudio dado.
-     * Incluye prerequisitos aunque la materia prerequisito no esté dentro del mismo plan.
-     */
     @Query("""
         SELECT DISTINCT p
         FROM Prerrequisito p
         JOIN FETCH p.materia m
         JOIN FETCH p.prerrequisito prereq
-        WHERE m.idMateria IN (
-            SELECT mp.materia.idMateria
-            FROM MateriaPorPlan mp
-            WHERE mp.planEstudio.idPlan = :idPlan
-        )
+        WHERE p.id.idPlan = :idPlan
         """)
     List<Prerrequisito> findByPlan(@Param("idPlan") Integer idPlan);
-
-    /*
-     * Prerequisitos donde tanto la materia como el prerequisito están en el mismo plan.
-     */
-    @Query("""
-        SELECT DISTINCT p
-        FROM Prerrequisito p
-        JOIN FETCH p.materia m
-        JOIN FETCH p.prerrequisito prereq
-        WHERE m.idMateria IN (
-            SELECT mp.materia.idMateria
-            FROM MateriaPorPlan mp
-            WHERE mp.planEstudio.idPlan = :idPlan
-        )
-          AND prereq.idMateria IN (
-            SELECT mp.materia.idMateria
-            FROM MateriaPorPlan mp
-            WHERE mp.planEstudio.idPlan = :idPlan
-        )
-        """)
-    List<Prerrequisito> findWithinPlan(@Param("idPlan") Integer idPlan);
 
      @Query("""
         SELECT p

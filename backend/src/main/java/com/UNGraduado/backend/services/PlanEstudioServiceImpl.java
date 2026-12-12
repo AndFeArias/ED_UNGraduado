@@ -26,17 +26,17 @@ public class PlanEstudioServiceImpl implements PlanEstudioService {
 
     private final PlanEstudioRepository planEstudioRepository;
     private final MateriaRepository materiaRepository;
-    private final PrerrequisitoRepository prerequisitoRepository;
+    private final PrerrequisitoRepository prerrequisitoRepository;
     private final MateriaPorPlanRepository materiaPorPlanRepository;
     private final KahnSemesterCalculator semesterCalculator = new KahnSemesterCalculator();
 
     public PlanEstudioServiceImpl(PlanEstudioRepository planEstudioRepository,
                                   MateriaRepository materiaRepository,
-                                  PrerrequisitoRepository prerequisitoRepository,
+                                  PrerrequisitoRepository prerrequisitoRepository,
                                   MateriaPorPlanRepository materiaPorPlanRepository) {
         this.planEstudioRepository = planEstudioRepository;
         this.materiaRepository = materiaRepository;
-        this.prerequisitoRepository = prerequisitoRepository;
+        this.prerrequisitoRepository = prerrequisitoRepository;
         this.materiaPorPlanRepository = materiaPorPlanRepository;
     }
 
@@ -78,8 +78,8 @@ public class PlanEstudioServiceImpl implements PlanEstudioService {
     @Transactional(readOnly = true)
     public KahnSemesterCalculator.SemesterPlan calcularSemestres(Integer idPlanEstudio, int maxMateriasPorSemestre) {
         List<Materia> materias = materiaRepository.findByPlan(idPlanEstudio);
-        List<Prerrequisito> prerequisitos = prerequisitoRepository.findWithinPlan(idPlanEstudio);
-        return semesterCalculator.calcularSemestresMinimos(materias, prerequisitos, maxMateriasPorSemestre);
+        List<Prerrequisito> prerrequisitos = prerrequisitoRepository.findByPlan(idPlanEstudio);
+        return semesterCalculator.calcularSemestresMinimos(materias, prerrequisitos, maxMateriasPorSemestre);
     }
 
     @Override
