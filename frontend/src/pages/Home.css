@@ -56,6 +56,12 @@
   margin-top: 1.5rem;
 }
 
+.home-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--btn-secondary-border);
+}
+
 .home-status,
 .home-error {
   margin-top: 1.5rem;

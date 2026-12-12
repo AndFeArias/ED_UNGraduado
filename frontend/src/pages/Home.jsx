@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import "./Home.css";
-import { useNavigate } from "react-router-dom";
 import { Button } from "../components/Button";
 import { ThemeToggle } from "../components/ThemeToggle";
+import Materias from "./Materias";
+import Prerrequisitos from "./Prerrequisitos";
+import Resumen from "./Resumen";
+import Simulacion from "./Simulacion";
 
 const API_BASE_URL = "http://localhost:8088/api";
 
@@ -15,9 +18,9 @@ const normalizePlan = (plan) => ({
 function Home() {
   const [planes, setPlanes] = useState([]);
   const [planSeleccionado, setPlanSeleccionado] = useState("");
+  const [seccionActiva, setSeccionActiva] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const navigate = useNavigate();
 
   useEffect(() => {
     fetchPlanes();
@@ -38,8 +41,13 @@ function Home() {
     }
   };
 
-  const openPlan = (section = "resumen") => {
-    if (planSeleccionado) navigate(`/detalle-plan/${planSeleccionado}/${section}`);
+  const openSection = (section) => {
+    if (planSeleccionado) setSeccionActiva(section);
+  };
+
+  const clearSelection = () => {
+    setPlanSeleccionado("");
+    setSeccionActiva(null);
   };
 
   return (
@@ -56,7 +64,10 @@ function Home() {
       <div className="plan-selector">
         <select
           value={planSeleccionado}
-          onChange={(event) => setPlanSeleccionado(event.target.value)}
+          onChange={(event) => {
+            setPlanSeleccionado(event.target.value);
+            setSeccionActiva(null);
+          }}
           disabled={loading}
         >
           <option value="" disabled>-- Selecciona un Plan de Estudio --</option>
@@ -64,7 +75,7 @@ function Home() {
             <option key={plan.id} value={plan.id}>{plan.nombre}</option>
           ))}
         </select>
-        <Button variant="secondary" onClick={() => setPlanSeleccionado("")}>
+        <Button variant="secondary" onClick={clearSelection}>
           Limpiar
         </Button>
       </div>
@@ -74,19 +85,41 @@ function Home() {
 
       {planSeleccionado && !loading && (
         <div className="home-actions">
-          <Button variant="secondary" onClick={() => openPlan("materias")}>
-            Ver Malla Completa
+          <Button
+            variant={seccionActiva === "resumen" ? "primary" : "secondary"}
+            onClick={() => openSection("resumen")}
+          >
+            Resumen
           </Button>
-          <Button variant="secondary" onClick={() => openPlan("prerrequisitos")}>
-            Ver Prerrequisitos
+          <Button
+            variant={seccionActiva === "materias" ? "primary" : "secondary"}
+            onClick={() => openSection("materias")}
+          >
+            Malla Completa
           </Button>
-          <Button variant="secondary" onClick={() => openPlan("resumen")}>
-            Ver Resumen
+          <Button
+            variant={seccionActiva === "prerrequisitos" ? "primary" : "secondary"}
+            onClick={() => openSection("prerrequisitos")}
+          >
+            Prerrequisitos
           </Button>
-          <Button variant="secondary" onClick={() => openPlan("simulacion")}>
+          
+          <Button
+            variant={seccionActiva === "simulacion" ? "primary" : "secondary"}
+            onClick={() => openSection("simulacion")}
+          >
             Simular Semestres
           </Button>
         </div>
+      )}
+
+      {planSeleccionado && seccionActiva && (
+        <section className="home-section">
+          {seccionActiva === "materias" && <Materias planId={planSeleccionado} />}
+          {seccionActiva === "prerrequisitos" && <Prerrequisitos planId={planSeleccionado} />}
+          {seccionActiva === "resumen" && <Resumen planId={planSeleccionado} />}
+          {seccionActiva === "simulacion" && <Simulacion planId={planSeleccionado} />}
+        </section>
       )}
     </div>
   );
