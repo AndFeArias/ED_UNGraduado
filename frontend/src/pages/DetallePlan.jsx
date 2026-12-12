@@ -3,12 +3,13 @@ import "./DetallePlan.css";
 import Resumen from "./Resumen";
 import Materias from "./Materias";
 import Prerrequisitos from "./Prerrequisitos";
-import Configuracion from "./Configuracion";
 import Simulacion from "./Simulacion";
 import { Outlet, useLocation, useNavigate, useParams } from "react-router-dom";
+import { TbHome } from "react-icons/tb";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 function DetallePlan() {
-  const [tab, setTab] = useState("Resumen");
+  const [tab, setTab] = useState("Prerrequisitos");
   const location = useLocation();
   const navigate = useNavigate();
   const { id: planId } = useParams();
@@ -20,16 +21,19 @@ function DetallePlan() {
   const activeTab = nestedMode
     ? (() => {
         const seg = location.pathname.split('/').filter(Boolean).pop();
-        const label = seg ? seg.charAt(0).toUpperCase() + seg.slice(1) : "Resumen";
-        return ["Resumen", "Materias", "Prerrequisitos", "Configuracion", "Simulacion"].includes(label)
+        const label = seg ? seg.charAt(0).toUpperCase() + seg.slice(1) : "Prerrequisitos";
+        return ["Resumen", "Materias", "Prerrequisitos", "Simulacion"].includes(label)
           ? label
-          : "Resumen";
+          : "Prerrequisitos";
       })()
     : tab;
 
   const handleTabClick = (target) => {
     if (nestedMode) {
-      navigate(target.toLowerCase());
+      const basePath = location.pathname.startsWith("/plan/")
+        ? `/plan`
+        : `/detalle-plan/${planId}`;
+      navigate(`${basePath}/${target.toLowerCase()}`);
     } else {
       setTab(target);
     }
@@ -37,7 +41,17 @@ function DetallePlan() {
 
   return (
     <div className="DetallePlan">
+      <ThemeToggle />
       <div className="tabs">
+
+        <button
+          className="tab-button home-button"
+          onClick={() => navigate("/")}
+          title="Volver a planes de estudio"
+          aria-label="Volver a planes de estudio"
+        >
+          <TbHome aria-hidden="true" />
+        </button>
 
         <button
         className={`tab-button ${activeTab === "Resumen" ? "active" : ""}`}
@@ -58,12 +72,6 @@ function DetallePlan() {
         </button>
 
         <button
-        className={`tab-button ${activeTab === "Configuracion" ? "active" : ""}`}
-        onClick={() => handleTabClick("Configuracion")}>
-          Configuración
-        </button>
-
-        <button
         className={`tab-button ${activeTab === "Simulacion" ? "active" : ""}`}
         onClick={() => handleTabClick("Simulacion")}>
           Simulación
@@ -78,7 +86,6 @@ function DetallePlan() {
             {activeTab === "Resumen" && <Resumen planId={planId} />}
             {activeTab === "Materias" && <Materias planId={planId} />}
             {activeTab === "Prerrequisitos" && <Prerrequisitos planId={planId} />}
-            {activeTab === "Configuracion" && <Configuracion planId={planId} />}
             {activeTab === "Simulacion" && <Simulacion planId={planId} />}
           </>
         )}
