@@ -1,9 +1,9 @@
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api';
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8088/api';
 
 export const apiService = {
   // Obtener todas las materias o por plan de estudio
   async getMaterias(planId = '') {
-    const endpoint = planId ? `/materias?planId=${planId}` : '/materias';
+    const endpoint = planId ? `/planes/${planId}/materias` : '/materias';
     const response = await fetch(`${BASE_URL}${endpoint}`);
     if (!response.ok) throw new Error('Error al cargar las materias');
     return response.json();
@@ -11,18 +11,18 @@ export const apiService = {
 
   // Obtener créditos del plan (PlanCreditosDTO)
   async getPlanCreditos(planId) {
-    const response = await fetch(`${BASE_URL}/planes/${planId}/creditos`);
+    const response = await fetch(`${BASE_URL}/planes/creditos`);
     if (!response.ok) throw new Error('Error al obtener el plan de créditos');
-    return response.json();
+    const planes = await response.json();
+    return planes.find((plan) => String(plan.idPlan) === String(planId)) ?? null;
   },
 
   // Calcular semestre usando la estructura de Kahn (KahnSemesterCalculator)
   async calcularSemestres(planId, materiasAprobadas) {
-    const response = await fetch(`${BASE_URL}/planes/${planId}/calcular-semestres`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ materiasAprobadas })
+    const params = new URLSearchParams({
+      max: String(materiasAprobadas?.length ?? 5),
     });
+    const response = await fetch(`${BASE_URL}/planes/${planId}/semestres?${params}`);
     if (!response.ok) throw new Error('Error al calcular la ruta de semestres');
     return response.json();
   }
