@@ -23,6 +23,9 @@ public class PlanEstudio {
     @Column(name = "nomPlan", length = 100, nullable = false)
     private String nomPlan;
 
+    @Column(name = "descripcion", columnDefinition = "TEXT")
+    private String descripcion;
+
     // Relación uno-a-muchos con MateriaPorPlan
     @OneToMany(mappedBy = "planEstudio", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<MateriaPorPlan> materiasPorPlan = new HashSet<>();
@@ -49,6 +52,14 @@ public class PlanEstudio {
 
     public void setNomPlan(String nomPlan) { 
         this.nomPlan = nomPlan; 
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
     }
 
     public Set<MateriaPorPlan> getMateriasPorPlan() { 

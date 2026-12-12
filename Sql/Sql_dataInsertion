@@ -10,10 +10,10 @@ TRUNCATE TABLE PlanEstudio;
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- Insertar planes de estudio
-INSERT INTO PlanEstudio (idPlan, nomPlan) VALUES
-(1, 'Ingeniería de Sistemas y Computación'),
-(2, 'Ingeniería Eléctrica'),
-(3, 'Ingeniería Industrial');
+INSERT INTO PlanEstudio (idPlan, nomPlan, descripcion) VALUES
+(1, 'Ingeniería de Sistemas y Computación', 'Forma profesionales capaces de diseñar, desarrollar y gestionar soluciones de software y sistemas de información. Integra programación, datos, redes, inteligencia artificial y arquitectura de computadores para resolver problemas mediante tecnología.'),
+(2, 'Ingeniería Eléctrica', 'Forma profesionales para analizar, diseñar y gestionar sistemas eléctricos y electrónicos. Incluye circuitos, control, señales y sistemas de potencia, con aplicaciones en generación, transmisión y distribución de energía eléctrica.'),
+(3, 'Ingeniería Industrial', 'Forma profesionales capaces de diseñar, optimizar y gestionar procesos y sistemas de producción y servicios. Integra herramientas de estadística, logística, calidad, costos, ergonomía y gestión para mejorar el uso de recursos y el desempeño de las organizaciones.');
 
 -- Insertar TODAS las materias (1 a 93)
 INSERT INTO Materia (idMateria, nomMateria, numCreditos) VALUES

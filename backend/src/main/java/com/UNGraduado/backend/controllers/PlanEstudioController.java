@@ -42,7 +42,7 @@ public class PlanEstudioController {
     @GetMapping
     public List<PlanEstudioResponse> obtenerPlanes() {
         return planEstudioService.obtenerTodos().stream()
-                .map(plan -> new PlanEstudioResponse(plan.getIdPlan(), plan.getNomPlan()))
+                .map(plan -> new PlanEstudioResponse(plan.getIdPlan(), plan.getNomPlan(), plan.getDescripcion()))
                 .collect(Collectors.toList());
     }
 
@@ -50,14 +50,15 @@ public class PlanEstudioController {
     public PlanEstudioDetalleResponse obtenerPlanPorId(@PathVariable Integer id) {
         PlanEstudio plan = requirePlan(id);
         List<MateriaDTO> materias = planEstudioService.obtenerMateriasDePlanEstudio(id);
-        return new PlanEstudioDetalleResponse(plan.getIdPlan(), plan.getNomPlan(), materias);
+        return new PlanEstudioDetalleResponse(
+                plan.getIdPlan(), plan.getNomPlan(), plan.getDescripcion(), materias);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public PlanEstudioResponse crearPlan(@RequestBody PlanEstudio planEstudio) {
         PlanEstudio creado = planEstudioService.guardar(planEstudio);
-        return new PlanEstudioResponse(creado.getIdPlan(), creado.getNomPlan());
+        return new PlanEstudioResponse(creado.getIdPlan(), creado.getNomPlan(), creado.getDescripcion());
     }
 
     @DeleteMapping("/{id}")
@@ -66,7 +67,7 @@ public class PlanEstudioController {
         if (eliminado == null) {
             throw new ResourceNotFoundException("Plan de estudio no encontrado con id " + id);
         }
-        return new PlanEstudioResponse(eliminado.getIdPlan(), eliminado.getNomPlan());
+        return new PlanEstudioResponse(eliminado.getIdPlan(), eliminado.getNomPlan(), eliminado.getDescripcion());
     }
 
     @GetMapping("/{id}/materias")

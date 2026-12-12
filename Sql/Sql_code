@@ -6,7 +6,8 @@ USE graduacion;
 DROP TABLE IF EXISTS PlanEstudio;
 CREATE TABLE IF NOT EXISTS PlanEstudio( 
     idPlan INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    nomPlan VARCHAR(100) NOT NULL
+    nomPlan VARCHAR(100) NOT NULL,
+    descripcion TEXT
 );
 
 DROP TABLE IF EXISTS Materia;
