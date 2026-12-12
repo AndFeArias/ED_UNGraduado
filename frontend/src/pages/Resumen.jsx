@@ -50,6 +50,7 @@ export default function Resumen({ planId }) {
           id: planData.idPlan ?? planData.id,
           nombre: nombrePlan,
           codigo: planData.codigo ?? planData.idPlan ?? planData.id ?? "-",
+          descripcion: planData.descripcion ?? "",
           creditos: creditosLookup[nombrePlan] ?? planData.creditos ?? planData.creditosTotales ?? "-",
         });
         setMaterias(mappedMaterias);
@@ -76,8 +77,9 @@ export default function Resumen({ planId }) {
       <div className="resumen-header">
         <h2>Resumen del plan</h2>
         <div className="plan-ident">
-          <div className="plan-name">{plan ? plan.nombre : "-"}</div>
-          <div className="plan-code">{plan ? plan.codigo : "-"}</div>
+          <div className="plan-name" style={{ 
+            color: 'var(--text-primary)'
+          }}>{plan ? plan.nombre : "-"}</div>
         </div>
       </div>
 
@@ -100,22 +102,15 @@ export default function Resumen({ planId }) {
             <div className="stat-value">{plan?.codigo || "-"}</div>
           </div>
         </div>
-
-        <div className="materias-list">
-          <h3>Materias del plan</h3>
-          {materias.length === 0 ? (
-            <div className="empty-msg">No se encontraron materias</div>
-          ) : (
-            <ul>
-              {materias.map((m) => (
-                <li key={m.id}>
-                  <span className="mat-nombre">{m.nombre}</span>
-                  <span className="mat-creditos">{m.creditos} créditos</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        <section className="description-card">
+          <h3>Descripción</h3>
+          <p>
+            {plan?.descripcion || "La descripción de esta carrera aparecerá aquí."}
+          </p>
+        </section>
+      </div>
+      <div>
+        
       </div>
     </div>
   );
