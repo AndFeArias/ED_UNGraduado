@@ -3,12 +3,12 @@
   padding: 20px;
   font-family: Inter, Arial, Helvetica, sans-serif;
   color: #21332a;
-  background: #fbfff9;
+  background: transparent;
 }
 
 .Simulacion h2 {
   margin: 0 0 16px 0;
-  color: #045b3f;
+  color: var(--text-primary);
   font-size: 24px;
 }
 
@@ -32,15 +32,15 @@
   padding: 8px 10px;
   border: 1px solid #dfe7e1;
   border-radius: 8px;
-  background: #fbfffb;
+  background: transparent;
   font-size: 14px;
 }
 
 .btn-calc {
-  background: #06784f;
-  color: white;
+  background: transparent;
+  color: #06784f;
   padding: 10px 16px;
-  border: none;
+  border: 1px solid #06784f;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 700;
@@ -48,16 +48,18 @@
 }
 
 .btn-calc:hover {
-  background: #055a40;
+  background: transparent;
+  color: #055a40;
 }
 
 .btn-calc:disabled {
-  background: #a0a0a0;
+  background: transparent;
+  color: #a0a0a0;
   cursor: not-allowed;
 }
 
 .error-note {
-  background: #fdf2f2;
+  background: transparent;
   border-left: 4px solid #a94442;
   color: #a94442;
   padding: 12px 14px;
@@ -72,7 +74,7 @@
 
 .result-title {
   margin: 0 0 14px 0;
-  color: #045b3f;
+  color: var(--text-primary);
   font-size: 18px;
 }
 
@@ -107,7 +109,7 @@
 }
 
 .materias-count {
-  background: #f0fff6;
+  background: transparent;
   color: #056343;
   padding: 4px 8px;
   border-radius: 12px;
@@ -122,7 +124,7 @@
 }
 
 .materia-item {
-  background: #f9fcfb;
+  background: #fff;
   border: 1px solid #e6efe8;
   padding: 10px 12px;
   border-radius: 8px;

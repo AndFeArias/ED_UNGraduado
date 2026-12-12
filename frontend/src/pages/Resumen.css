@@ -14,7 +14,7 @@
 
 .resumen-header h2 {
   margin: 0;
-  color: #06784f;
+  color: var(--text-primary);
   font-size: 22px;
 }
 
@@ -90,7 +90,7 @@
   padding: 10px 12px;
   border: 1px solid #e6efe8;
   border-radius: 8px;
-  background: #f9fcfb;
+  background: #fff;
 }
 
 .mat-nombre {
