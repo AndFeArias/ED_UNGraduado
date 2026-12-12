@@ -14,7 +14,7 @@ export default function Prerrequisitos({ planId }) {
   const [materias, setMaterias] = useState([]);
   const [loading, setLoading] = useState(false);
   const [seccionActiva, setSeccionActiva] = useState(null);
-  const [form, setForm] = useState({ idMateria: "", idPrerequisito: "" });
+  const [form, setForm] = useState({ idMateria: "", idPrerrequisito: "" });
   const [note, setNote] = useState("");
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export default function Prerrequisitos({ planId }) {
     try {
       setLoading(true);
       const [rRes, mRes] = await Promise.all([
-        fetch(`${API_BASE_URL}/prerequisitos/plan/${actualPlanId}`),
+        fetch(`${API_BASE_URL}/prerrequisitos/plan/${actualPlanId}`),
         fetch(`${API_BASE_URL}/planes/${actualPlanId}/materias`),
       ]);
       if (!rRes.ok) throw new Error("Error cargando prerrequisitos");
@@ -54,22 +54,23 @@ export default function Prerrequisitos({ planId }) {
   };
 
   const handleAdd = async () => {
-    if (!form.idMateria || !form.idPrerequisito) {
-      setNote("Selecciona materia y prerequisito.");
+    if (!form.idMateria || !form.idPrerrequisito) {
+      setNote("Selecciona materia y prerrequisito.");
       return;
     }
     try {
-      const res = await fetch(`${API_BASE_URL}/prerequisitos`, {
+      const res = await fetch(`${API_BASE_URL}/prerrequisitos`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          idPlan: Number(actualPlanId),
           idMateria: Number(form.idMateria),
-          idPrerequisito: Number(form.idPrerequisito),
+          idPrerrequisito: Number(form.idPrerrequisito),
         }),
       });
       if (!res.ok) throw new Error("Error creando relación");
       setNote("Relación creada");
-      setForm({ idMateria: "", idPrerequisito: "" });
+      setForm({ idMateria: "", idPrerrequisito: "" });
       fetchAll();
     } catch (e) {
       console.error(e);
@@ -80,7 +81,10 @@ export default function Prerrequisitos({ planId }) {
   const handleDelete = async (idM, idP) => {
     if (!window.confirm("Eliminar relación?")) return;
     try {
-      const res = await fetch(`${API_BASE_URL}/prerequisitos/${idM}/${idP}`, { method: "DELETE" });
+      const res = await fetch(
+        `${API_BASE_URL}/prerrequisitos/${actualPlanId}/${idM}/${idP}`,
+        { method: "DELETE" }
+      );
       if (!res.ok) throw new Error("Error eliminando relación");
       setNote("Relación eliminada");
       fetchAll();
@@ -134,11 +138,11 @@ export default function Prerrequisitos({ planId }) {
 
                 <div className="relation-prereqs">
                   {prereqList.map((rel) => (
-                    <span className="prereq-badge" key={`${rel.idMateria}-${rel.idPrerequisito}`}>
-                      {rel.nomPrerequisito ?? rel.idPrerequisito}
+                    <span className="prereq-badge" key={`${rel.idMateria}-${rel.idPrerrequisito}`}>
+                      {rel.nomPrerrequisito ?? rel.idPrerrequisito}
                       <button
                         className="btn-del-small"
-                        onClick={() => handleDelete(rel.idMateria, rel.idPrerequisito)}
+                        onClick={() => handleDelete(rel.idMateria, rel.idPrerrequisito)}
                         title="Eliminar relación"
                       >
                         ×
@@ -169,9 +173,9 @@ export default function Prerrequisitos({ planId }) {
           ))}
         </select>
         <select
-          value={form.idPrerequisito}
+          value={form.idPrerrequisito}
           onChange={(e) => {
-            setForm({ ...form, idPrerequisito: e.target.value });
+            setForm({ ...form, idPrerrequisito: e.target.value });
             setSeccionActiva(null);
           }}
         >
