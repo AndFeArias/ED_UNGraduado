@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
+import { Button } from "../components/Button";
 import "./Prerrequisitos.css";
 
 const API_BASE_URL = "http://localhost:8088/api";
@@ -12,6 +13,7 @@ export default function Prerrequisitos({ planId }) {
   const [relations, setRelations] = useState([]);
   const [materias, setMaterias] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [seccionActiva, setSeccionActiva] = useState(null);
   const [form, setForm] = useState({ idMateria: "", idPrerequisito: "" });
   const [note, setNote] = useState("");
 
@@ -152,7 +154,13 @@ export default function Prerrequisitos({ planId }) {
 
       <div className="add-relation">
         <h4>Agregar relación</h4>
-        <select value={form.idMateria} onChange={(e) => setForm({ ...form, idMateria: e.target.value })}>
+        <select
+          value={form.idMateria}
+          onChange={(e) => {
+            setForm({ ...form, idMateria: e.target.value });
+            setSeccionActiva(null);
+          }}
+        >
           <option value="">Seleccionar materia</option>
           {materias.map((m) => (
             <option key={m.id} value={m.id}>
@@ -160,7 +168,13 @@ export default function Prerrequisitos({ planId }) {
             </option>
           ))}
         </select>
-        <select value={form.idPrerequisito} onChange={(e) => setForm({ ...form, idPrerequisito: e.target.value })}>
+        <select
+          value={form.idPrerequisito}
+          onChange={(e) => {
+            setForm({ ...form, idPrerequisito: e.target.value });
+            setSeccionActiva(null);
+          }}
+        >
           <option value="">Seleccionar prerrequisito</option>
           {materias.map((m) => (
             <option key={m.id} value={m.id}>
@@ -168,9 +182,7 @@ export default function Prerrequisitos({ planId }) {
             </option>
           ))}
         </select>
-      </div>
-      <div className="add-actions">
-        <button className="btn-add" onClick={handleAdd}>Agregar</button>
+        <Button variant="secondary" onClick={handleAdd}>Agregar</Button>
       </div>
     </div>
   );

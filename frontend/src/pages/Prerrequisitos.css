@@ -83,25 +83,35 @@
 .add-relation {
 	margin-top:18px;
 	display:grid;
-	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	grid-template-columns: auto minmax(180px, 1fr) minmax(180px, 1fr) auto;
 	gap: 8px;
 	align-items:center;
-	max-width: 920px;
 	width: 100%;
+}
+.add-relation h4 {
+	margin: 0;
+	white-space: nowrap;
 }
 .add-relation select {
 	padding:10px;
 	border-radius:8px;
-	border:1px solid #dfe7e1;
-	background: transparent;
+	border:1px solid var(--btn-secondary-border);
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	color-scheme: light;
 	min-width: 0;
 	width: 100%;
 }
-.add-relation .add-actions {
-	grid-column: 1 / span 3;
-	display: flex;
-	justify-content: flex-end;
+
+:root[data-theme="dark"] .add-relation select {
+	color-scheme: dark;
 }
+
+.add-relation select option {
+	background: var(--bg-primary);
+	color: var(--text-primary);
+}
+
 .btn-add { background:transparent; color:#06784f; padding:10px 12px; border-radius:8px; border:1px solid #06784f; cursor:pointer; font-weight:700 }
 
 .note { margin-top:10px; color:var(--text-primary) }
