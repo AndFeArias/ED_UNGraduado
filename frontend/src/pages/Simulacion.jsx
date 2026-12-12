@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { Button } from "../components/Button";
 import "./Simulacion.css";
 
 const API_BASE_URL = "http://localhost:8088/api";
@@ -7,7 +8,7 @@ const API_BASE_URL = "http://localhost:8088/api";
 export default function Simulacion({ planId }) {
   const params = useParams();
   const actualPlanId = planId || params.id || null;
-  const [maxMaterias, setMaxMaterias] = useState(5);
+  const [maxMaterias, setMaxMaterias] = useState("5");
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [note, setNote] = useState("");
@@ -31,12 +32,19 @@ export default function Simulacion({ planId }) {
       setNote("Selecciona un plan para calcular sus semestres.");
       return;
     }
+
+    const cantidad = Number(maxMaterias);
+    if (!Number.isInteger(cantidad) || cantidad < 1) {
+      setNote("Ingresa una cantidad válida mayor o igual a 1.");
+      return;
+    }
+
     try {
       setLoading(true);
       setResult(null);
       setNote("");
 
-      const res = await fetch(`${API_BASE_URL}/planes/${actualPlanId}/semestres?max=${maxMaterias}`);
+      const res = await fetch(`${API_BASE_URL}/planes/${actualPlanId}/semestres?max=${cantidad}`);
       const data = await res.json();
 
       if (res.status === 409 || data.hasCycle) {
@@ -60,7 +68,9 @@ export default function Simulacion({ planId }) {
     return (
       <div className="Simulacion page-placeholder">
         <h3>Simulación</h3>
-        <p>Selecciona un plan para calcular su distribución de semestres.</p>
+        <p style={{ 
+        color: 'var(--text-primary)'
+        }}>Selecciona un plan para calcular su distribución de semestres.</p>
       </div>
     );
   }
@@ -69,18 +79,24 @@ export default function Simulacion({ planId }) {
     <div className="Simulacion">
       <h2>Simulación de semestres</h2>
       <div className="sim-controls">
-        <label>
+        <label style={{ 
+          color: 'var(--text-primary)'
+        }}>
           Máx materias por semestre:
           <input
+            style={{ 
+              color: 'var(--text-primary)'
+            }}
             type="number"
+            placeholder="Créditos"
             min={1}
             value={maxMaterias}
-            onChange={(e) => setMaxMaterias(Number(e.target.value) || 1)}
+            onChange={(e) => setMaxMaterias(e.target.value)}
           />
         </label>
-        <button className="btn-calc" onClick={handleCalcular} disabled={loading}>
+        <Button variant="secondary" onClick={handleCalcular} disabled={loading}>
           {loading ? "Calculando..." : "Calcular"}
-        </button>
+        </Button>
       </div>
 
       {note && <div className="error-note">{note}</div>}
@@ -88,7 +104,9 @@ export default function Simulacion({ planId }) {
       {result && (
         <div className="semestres-container">
           <div className="result-summary">
-            <span>Mínimo de semestres: {result.minSemesters}</span>
+            <span style={{ 
+              color: 'var(--text-primary)'
+            }}>Mínimo de semestres: {result.minSemesters}</span>
             {result.hasCycle && <span className="cycle-flag">Plan con ciclos</span>}
           </div>
           <div className="semestres-grid">
