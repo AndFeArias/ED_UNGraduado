@@ -17,11 +17,14 @@ public interface PrerrequisitoRepository extends JpaRepository<Prerrequisito, Pr
      */
     @Query("""
         SELECT DISTINCT p
-        FROM Prerequisito p
+        FROM Prerrequisito p
         JOIN FETCH p.materia m
-        JOIN FETCH p.prerequisito prereq
-        JOIN m.planes mp
-        WHERE mp.planEstudio.idPlan = :idPlan
+        JOIN FETCH p.prerrequisito prereq
+        WHERE m.idMateria IN (
+            SELECT mp.materia.idMateria
+            FROM MateriaPorPlan mp
+            WHERE mp.planEstudio.idPlan = :idPlan
+        )
         """)
     List<Prerrequisito> findByPlan(@Param("idPlan") Integer idPlan);
 
@@ -30,30 +33,36 @@ public interface PrerrequisitoRepository extends JpaRepository<Prerrequisito, Pr
      */
     @Query("""
         SELECT DISTINCT p
-        FROM Prerequisito p
+        FROM Prerrequisito p
         JOIN FETCH p.materia m
-        JOIN FETCH p.prerequisito prereq
-        JOIN m.planes mp
-        JOIN prereq.planes prereqMp
-        WHERE mp.planEstudio.idPlan = :idPlan
-          AND prereqMp.planEstudio.idPlan = :idPlan
+        JOIN FETCH p.prerrequisito prereq
+        WHERE m.idMateria IN (
+            SELECT mp.materia.idMateria
+            FROM MateriaPorPlan mp
+            WHERE mp.planEstudio.idPlan = :idPlan
+        )
+          AND prereq.idMateria IN (
+            SELECT mp.materia.idMateria
+            FROM MateriaPorPlan mp
+            WHERE mp.planEstudio.idPlan = :idPlan
+        )
         """)
     List<Prerrequisito> findWithinPlan(@Param("idPlan") Integer idPlan);
 
      @Query("""
         SELECT p
-        FROM Prerequisito p
+        FROM Prerrequisito p
         JOIN FETCH p.materia m
-        JOIN FETCH p.prerequisito prereq
+        JOIN FETCH p.prerrequisito prereq
         WHERE m.idMateria = :idMateria
         """)
     List<Prerrequisito> findIncomingByMateria(@Param("idMateria") Integer idMateria);
 
     @Query("""
         SELECT p
-        FROM Prerequisito p
+        FROM Prerrequisito p
         JOIN FETCH p.materia m
-        JOIN FETCH p.prerequisito prereq
+        JOIN FETCH p.prerrequisito prereq
         WHERE prereq.idMateria = :idMateria
         """)
     List<Prerrequisito> findOutgoingByMateria(@Param("idMateria") Integer idMateria);
