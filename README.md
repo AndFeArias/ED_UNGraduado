@@ -1,101 +1,98 @@
 # UNGraduado
 
-Proyecto orientado a la gestión de planes de estudio, materias y prerequisitos académicos. La estructura actual del repositorio está organizada en tres bloques principales: configuración del editor, backend Java y base de datos SQL.
+Proyecto orientado a la gestión de planes de estudio, materias y prerrequisitos académicos. UNGraduado permite consultar la información de distintas carreras, explorar sus materias y prerrequisitos, y calcular una posible distribución de materias por semestre.
+
+## Integrantes
+- **Clelia Edithzoe Alzate León**: zoe-kb
+- **Andres Felipe Arias Alfonso:** Andres-Felipe-Arias
+- **Jorge Eduardo Piratoba Tocarruncho:** jpiratobat
+- **Reyne Joel Guzmán Hernandez:** reguzmanh-maker
+- **Hollman Leonardo Jimenez Suaréz:** LeoJ-S
+
+## Video
+
+[Video de la segunda entrega](https://youtu.be/ED8TqQvXHfs)
+
+## Funcionalidades
+
+- Seleccionar un plan de estudios y consultar su resumen: descripción de la carrera, créditos, cantidad de materias y código.
+- Consultar la malla completa y las materias asignadas a cada plan.
+- Administrar materias de un plan: asignarlas, desasignarlas y registrar materias.
+- Consultar, agregar y eliminar prerrequisitos. Las relaciones se guardan por plan para que carreras con materias compartidas puedan tener prerrequisitos distintos.
+- Simular semestres indicando la cantidad máxima de materias por semestre. El backend usa el algoritmo de Kahn y detecta ciclos en las dependencias.
+- Cambiar el tema visual de la interfaz.
 
 ## Estructura del repositorio
 
-<<<<<<< HEAD
 ```text
 ED_UNGraduado/
-├── .vscode/                 # Ajustes de VS Code
-├── backend/                 # Aplicación Java y lógica de dominio
-│   ├── src/main/java/       # Modelos, servicios, repositorios y estructuras
-│   ├── src/main/resources/  # Configuración de Spring
-│   └── src/test/java/       # Pruebas
-├── frontend/                # Interfaz React construida con Vite
-│   └── src/
-│       ├── components/      # Componentes reutilizables
-│       ├── pages/           # Vistas de los planes
-│       ├── routes/          # Definición de rutas
-│       └── services/        # Clientes para llamadas HTTP
-├── Sql/                     # Diagrama y scripts de base de datos
+├── .vscode/                 # Configuración del editor
+├── backend/
+│   ├── src/main/java/       # Aplicación Spring: controladores, servicios y modelos
+│   ├── src/main/resources/  # Configuración del backend
+│   ├── src/test/java/       # Pruebas
+│   ├── mvnw                 # Wrapper de Maven para macOS y Linux
+│   └── mvnw.cmd             # Wrapper de Maven para Windows
+├── frontend/
+│   ├── src/
+│   │   ├── components/      # Componentes reutilizables
+│   │   ├── pages/           # Vistas de la aplicación
+│   │   ├── routes/          # Rutas de React
+│   │   └── services/        # Integración con la API
+│   ├── package.json
+│   └── vite.config.js
+├── Sql/
+│   ├── ModeloRelacional.png # Diagrama relacional
+│   ├── Sql_code             # Creación del esquema y las tablas
+│   └── Sql_dataInsertion    # Datos iniciales de ejemplo
 └── README.md
 ```
-=======
-## LINK VIDEO SEGUNDA ENTREGA
-https://youtu.be/ED8TqQvXHfs
 
-## Integrantes
->>>>>>> d2d8041 (LINK DEL VIDEO - SEGUNDA ENTREGA)
+## Tecnologías
 
-## Componentes
+- **Frontend:** React 19, Vite 8 y React Router.
+- **Backend:** Java 17, Spring Boot, Spring Web MVC y Spring Data JPA.
+- **Base de datos:** MySQL.
 
-### Frontend (`frontend/`)
-
-Interfaz desarrollada con React 19 y Vite. El código actual incluye:
-
-- `src/App.jsx`: flujo principal para seleccionar un plan, consultar materias, preparar una malla personalizada y ver materias inscritas o aprobadas. Valida prerrequisitos y un límite de créditos en la selección del semestre.
-- `src/pages/`: vistas para inicio, resumen del plan, materias, prerrequisitos, configuración y simulación de semestres.
-- `src/components/`: elementos reutilizables, como botones y componentes de plan académico.
-- `src/routes/AppRoutes.jsx`: definición de rutas para las vistas del plan.
-- `src/services/`: funciones para realizar solicitudes al backend.
-- Archivos CSS por componente y página, además de estilos globales.
-
-La configuración por plan de materias por semestre se guarda en `localStorage`. El límite de créditos configurable aún no está habilitado en la pantalla.
-
-### Backend (`backend/`)
-
-Aplicación Java 17 con Spring Boot, Maven, Spring Data JPA y el conector de MySQL.
-
-- `src/main/java/com/UNGraduado/backend/models/`: entidades JPA `Materia`, `PlanEstudio`, `MateriaPorPlan` y `Prerrequisito`.
-- `repositories/`: repositorios Spring Data para acceder a materias y planes.
-- `services/`: interfaces e implementaciones para operaciones de materias y planes, incluidos créditos totales y materias de un plan.
-- `dto/`: objetos de transferencia para representar materias y créditos de planes.
-- `datastructures/`: lista enlazada y colas propias; `KahnSemesterCalculator` usa estas estructuras y el algoritmo de Kahn para agrupar materias por semestre y detectar ciclos en los prerrequisitos.
-- `BackendApplication.java`: punto de entrada de Spring Boot.
-- `src/test/java/`: pruebas existentes para la aplicación y las estructuras de datos.
-- `pom.xml` y `mvnw`/`mvnw.cmd`: configuración Maven y wrapper para ejecutar Maven sin instalarlo globalmente.
-
-**Estado de integración:** no hay controladores REST en el código fuente actual. Por tanto, aunque los servicios y el frontend contienen llamadas HTTP, los endpoints que espera la interfaz todavía no están expuestos por el backend.
-
-### Base de datos (`Sql/`)
-
-- `ModeloRelacional.png`: diagrama de las tablas `PlanEstudio`, `Materia`, `MateriaPorPlan` y `Prerequisito`.
-- `Sql_code`: crea el esquema `graduacion`, las tablas y sus claves primarias y foráneas.
-- `Sql_dataInsertion`: carga planes, materias, asociaciones y prerrequisitos de ejemplo.
-
-**Precaución:** `Sql_code` comienza eliminando el esquema `graduacion` si ya existe. Ejecutarlo borra sus datos actuales; úsalo solo en un entorno de desarrollo y después de confirmar que no necesitas conservar esa base.
-
-### Configuración del editor (`.vscode/`)
-
-`settings.json` contiene ajustes de VS Code para el análisis de nulidad de Java.
 
 ## Requisitos
 
+- Git.
 - Java 17 o superior.
-- Node.js compatible con Vite 8 (Node.js 20.19+ o 22.12+ recomendado) y npm.
-- MySQL para crear y cargar el esquema si se va a trabajar con datos persistentes.
-- No es necesario instalar Maven globalmente: el wrapper está incluido en `backend/`.
+- Node.js 22.12 o superior, con npm.
+- MySQL 8 o compatible.
+- No hace falta instalar Maven globalmente: el wrapper de Maven está incluido en `backend/`.
 
-## Puesta en marcha
+## Instalación y ejecución
 
-### 1. Preparar la base de datos
+### 1. Descargar el proyecto
 
-Desde un cliente MySQL, revisa `Sql/Sql_code` y ejecútalo solo si puedes reemplazar el esquema `graduacion`. Luego ejecuta `Sql/Sql_dataInsertion` para cargar los datos de ejemplo.
+```bash
+git clone https://github.com/jpiratobat/ED_UNGraduado.git
+cd ED_UNGraduado
+```
 
-### 2. Configurar y ejecutar el backend
+### 2. Crear y cargar la base de datos
 
-La configuración actual de `backend/src/main/resources/application.properties` solo establece el nombre de la aplicación; los parámetros de conexión a MySQL están comentados. Antes de iniciar el backend, configura allí la URL, el usuario y la contraseña de una base de datos local (no subas credenciales al repositorio).
+Desde un cliente MySQL, ejecuta primero `Sql/Sql_code` y luego `Sql/Sql_dataInsertion`.
 
-En Windows PowerShell:
+### 3. Configurar la conexión del backend
+
+Revisa `backend/src/main/resources/application.properties` y configura la URL de MySQL, el usuario y la contraseña de tu entorno. La aplicación espera el esquema `graduacion` y usa el puerto `8088` por defecto. 
+
+### 4. Iniciar el backend
+
+Abre una terminal en la raíz del proyecto.
+
+**Windows PowerShell:**
 
 ```powershell
-cd backend
+Set-Location backend
 .\mvnw.cmd test
 .\mvnw.cmd spring-boot:run
 ```
 
-En macOS o Linux:
+**macOS o Linux:**
 
 ```bash
 cd backend
@@ -103,7 +100,11 @@ cd backend
 ./mvnw spring-boot:run
 ```
 
-### 3. Instalar y ejecutar el frontend
+Mantén esta terminal abierta mientras uses la aplicación. Las pruebas y el backend necesitan poder conectarse a MySQL.
+
+### 5. Iniciar el frontend
+
+En una segunda terminal, desde la raíz del proyecto:
 
 ```bash
 cd frontend
@@ -111,7 +112,11 @@ npm ci
 npm run dev
 ```
 
-Vite muestra en la terminal la dirección local para abrir en el navegador. Otros comandos disponibles desde `frontend/`:
+Abre en el navegador la dirección local que Vite muestra en la terminal.
+
+## Comandos útiles
+
+Desde `frontend/`:
 
 ```bash
 npm run build
@@ -119,11 +124,26 @@ npm run lint
 npm run preview
 ```
 
-## Pendientes conocidos
+Desde `backend/`:
 
-- Completar los controladores REST requeridos por el frontend y conectar esas rutas con los servicios del backend.
-- Configurar la conexión a MySQL antes de iniciar la aplicación con persistencia.
-- Revisar la configuración del frontend: sus páginas usan `react-router-dom` y `react-icons`, que no aparecen declaradas en `frontend/package.json`; además, `Home.jsx` importa `src/components/SearchBar`, archivo que no está presente en la estructura actual. La aplicación principal montada por `src/main.jsx` es `App.jsx`, no `AppRoutes.jsx`.
-- Unificar las URL base del backend: los helpers usan por defecto el puerto `8080`, mientras que las páginas consultan `localhost:8088`.
+```powershell
+.\mvnw.cmd test
+.\mvnw.cmd package
+```
 
-Por estos pendientes, el frontend y el backend aún no constituyen un flujo integrado listo para ejecución de extremo a extremo.
+En macOS o Linux, reemplaza `.\mvnw.cmd` por `./mvnw`.
+
+## API principal
+
+El backend expone los endpoints bajo `/api`. Algunos de los que usa la interfaz son:
+
+| Método | Endpoint | Uso |
+|---|---|---|
+| `GET` | `/api/planes` | Listar planes de estudio. |
+| `GET` | `/api/planes/{id}` | Consultar un plan y su descripción. |
+| `GET` | `/api/planes/{id}/materias` | Listar las materias del plan. |
+| `GET` | `/api/prerrequisitos/plan/{planId}` | Listar los prerrequisitos de un plan. |
+| `POST` | `/api/prerrequisitos` | Agregar una relación, indicando `idPlan`, `idMateria` e `idPrerrequisito`. |
+| `DELETE` | `/api/prerrequisitos/{planId}/{idMateria}/{idPrerrequisito}` | Eliminar una relación del plan. |
+| `GET` | `/api/planes/{id}/semestres?max=5` | Calcular una distribución de semestres. |
+
