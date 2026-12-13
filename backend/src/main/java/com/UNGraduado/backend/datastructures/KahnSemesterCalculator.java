@@ -1,9 +1,7 @@
 package com.UNGraduado.backend.datastructures;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import com.UNGraduado.backend.datastructures.queue.MyQueue;
 import com.UNGraduado.backend.datastructures.queue.MyQueueArrayList;
@@ -75,7 +73,7 @@ public class KahnSemesterCalculator {
         int n = materias.size();
 
         // Mapeo idMateria -> indice para manejar arreglos compactos.
-        Map<Integer, Integer> indicePorId = new HashMap<>(n * 2);
+        HashTable<Integer, Integer> indicePorId = new HashTable<>(n);
         Materia[] materiasPorIndice = new Materia[n];
         for (int i = 0; i < n; i++) {
             Materia materia = materias.get(i);
