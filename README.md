@@ -22,6 +22,13 @@ Proyecto orientado a la gestión de planes de estudio, materias y prerrequisitos
 - Simular semestres indicando la cantidad máxima de materias por semestre. El backend usa el algoritmo de Kahn y detecta ciclos en las dependencias.
 - Cambiar el tema visual de la interfaz.
 
+## Estructuras de datos
+
+- `HashTable<K, V>`: tabla hash propia con encadenamiento separado para resolver colisiones y redimensionamiento automático. El cálculo de semestres la usa para relacionar el ID de cada materia con su índice.
+- `Graph`: grafo dirigido con listas de adyacencia para representar los prerrequisitos.
+- `MyQueue`: cola FIFO utilizada por el algoritmo de Kahn.
+- `LinkedList`: lista enlazada propia utilizada por el grafo y para agrupar materias por semestre.
+
 ## Estructura del repositorio
 
 ```text
